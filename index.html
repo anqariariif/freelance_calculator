@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="A professional freelance rate and project pricing calculator."
+    >
+    <title>Freelance Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Freelance Calculator home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+              <path d="M8 7h8M8 11h2m3 0h3M8 15h2m3 0h3"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>Freelance</strong>
+            <small>Calculator</small>
+          </span>
+        </a>
+        <span class="topbar-badge">Smart pricing, made simple</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Professional pricing workspace</p>
+            <h1 id="page-title">Price your work with confidence.</h1>
+            <p class="hero-copy">
+              Turn your income goals, expenses, tax reserve, and available time into a
+              clear hourly rate and project estimate.
+            </p>
+          </div>
+          <div class="hero-note">
+            <span class="hero-note-icon" aria-hidden="true">✓</span>
+            <span>
+              <strong>Built for freelancers</strong>
+              <small>Accurate, fast, and private</small>
+            </span>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="card input-card" aria-labelledby="input-heading">
+            <div class="card-heading">
+              <div>
+                <p class="section-kicker">Your details</p>
+                <h2 id="input-heading">Set your targets</h2>
+              </div>
+              <span class="step-pill">01</span>
+            </div>
+
+            <form id="calculator-form" novalidate>
+              <div class="form-grid">
+                <div class="field-group field-wide">
+                  <label for="currency">Currency</label>
+                  <div class="select-wrap">
+                    <select id="currency" name="currency">
+                      <option value="PKR">PKR — Pakistani Rupee</option>
+                      <option value="USD" selected>USD — US Dollar</option>
+                      <option value="EUR">EUR — Euro</option>
+                      <option value="GBP">GBP — British Pound</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="desired-income">Desired monthly income</label>
+                  <div class="input-wrap">
+                    <span class="input-prefix" data-currency-prefix>$</span>
+                    <input
+                      id="desired-income"
+                      name="desiredIncome"
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputmode="decimal"
+                      value="5000"
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="monthly-expenses">Monthly business expenses</label>
+                  <div class="input-wrap">
+                    <span class="input-prefix" data-currency-prefix>$</span>
+                    <input
+                      id="monthly-expenses"
+                      name="monthlyExpenses"
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputmode="decimal"
+                      value="1000"
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="weekly-hours">Weekly billable hours</label>
+                  <div class="input-wrap input-wrap-suffix">
+                    <input
+                      id="weekly-hours"
+                      name="weeklyHours"
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputmode="decimal"
+                      value="40"
+                      required
+                    >
+                    <span class="input-suffix">hrs / week</span>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="tax-rate">Tax reserve percentage</label>
+                  <div class="input-wrap input-wrap-suffix">
+                    <input
+                      id="tax-rate"
+                      name="taxRate"
+                      type="number"
+                      min="0"
+                      max="99.99"
+                      step="any"
+                      inputmode="decimal"
+                      value="20"
+                      required
+                    >
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+
+                <div class="field-group field-wide">
+                  <label for="project-hours">Estimated project hours</label>
+                  <div class="input-wrap input-wrap-suffix">
+                    <input
+                      id="project-hours"
+                      name="projectHours"
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputmode="decimal"
+                      value="80"
+                      required
+                    >
+                    <span class="input-suffix">hours</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="form-error" class="form-error" role="alert" hidden></div>
+
+              <div class="form-actions">
+                <button class="button button-primary" type="submit" id="calculate-button">
+                  <span>Calculate my rate</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                  </svg>
+                </button>
+                <button class="button button-secondary" type="reset" id="reset-button">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card result-card" aria-labelledby="result-heading">
+            <div class="card-heading">
+              <div>
+                <p class="section-kicker">Your estimate</p>
+                <h2 id="result-heading">Pricing overview</h2>
+              </div>
+              <span class="step-pill">02</span>
+            </div>
+
+            <div class="primary-result">
+              <p>Recommended hourly rate</p>
+              <strong id="hourly-rate">$—</strong>
+              <span>Based on your monthly targets</span>
+            </div>
+
+            <div class="result-grid">
+              <article class="metric">
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path></svg>
+                </span>
+                <span>
+                  <small>Monthly billable hours</small>
+                  <strong id="monthly-hours">—</strong>
+                </span>
+              </article>
+              <article class="metric">
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </span>
+                <span>
+                  <small>Required monthly revenue</small>
+                  <strong id="required-revenue">$—</strong>
+                </span>
+              </article>
+              <article class="metric">
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"></path></svg>
+                </span>
+                <span>
+                  <small>Estimated project price</small>
+                  <strong id="project-price">$—</strong>
+                </span>
+              </article>
+              <article class="metric">
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"></path></svg>
+                </span>
+                <span>
+                  <small>Tax reserve</small>
+                  <strong id="tax-reserve">$—</strong>
+                </span>
+              </article>
+            </div>
+
+            <div class="profit-banner">
+              <span>
+                <small>Monthly profit after expenses & tax</small>
+                <strong id="monthly-profit">$—</strong>
+              </span>
+              <span class="profit-status">Your target</span>
+            </div>
+          </section>
+        </div>
+
+        <section class="history-section" aria-labelledby="history-heading">
+          <div class="history-header">
+            <div>
+              <p class="section-kicker">Recent estimates</p>
+              <h2 id="history-heading">Calculation history</h2>
+              <p>Your latest estimates are saved privately in this browser.</p>
+            </div>
+            <button class="button button-text" id="clear-history-button" type="button">
+              Clear history
+            </button>
+          </div>
+          <div id="history-list" class="history-list" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Freelance Calculator</span>
+        <span>Plan smarter. Price better.</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
